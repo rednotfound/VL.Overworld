@@ -56,7 +56,10 @@
       <group targetFramework="net8.0">
         <dependency id="VL.Mapsui" version="0.0.2-alpha" />
         <dependency id="VL.NetTopologySuite.GeoJSON" version="0.0.2-alpha" />
-        <dependency id="VL.NetTopologySuite" version="0.0.6-alpha" />
+        <dependency id="VL.NetTopologySuite" version="0.0.7-alpha" />
+        <!-- Tutorial 3.2 (2026-11-15): Reproject. VL.PROJ itself asks for VL.NetTopologySuite
+             0.0.7-alpha, the first with SetSRID, which is why the line above moved from 0.0.6. -->
+        <dependency id="VL.PROJ" version="0.0.1-alpha" />
       </group>
     </dependencies>
   </metadata>

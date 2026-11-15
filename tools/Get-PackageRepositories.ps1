@@ -25,6 +25,7 @@ param(
         'VL.Mapsui'           = 'D:\2026_Projects\vl-mapsui'
         'VL.NetTopologySuite.GeoJSON' = 'D:\2026_Projects\vl-geojson'
         'VL.NetTopologySuite' = 'D:\2026_Projects\vl-nettopologysuite'
+        'VL.PROJ'             = 'D:\2026_Projects\vl-proj'
     }
 )
 
