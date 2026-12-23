@@ -200,7 +200,7 @@ it**, not **when**.
 | **0** Getting to Know FOSS and FOSS4G | what open source is, OSGeo, installing QGIS | **skipped** — a vvvv reader already has their tool |
 | **1** GIS Application Paper | a writing assignment | **skipped** — academic assessment |
 | **2** Spatial Data Models | vector vs raster; open a shapefile and a Landsat scene; notice vector layers arrive in a random colour | spine 06 (raster, as *"change how the world looks"*) and 02/07 (vector) |
-| **3** Coordinate Systems and Map Projections | EPSG codes; shape and area **distortion** across world projections; UTM; datum | **not yet, and blocked** — no reprojection node exists in the family |
+| **3** Coordinate Systems and Map Projections | EPSG codes; shape and area **distortion** across world projections; UTM; datum | **3.1** distortion across three projections; **3.2** (2026-11-15) EPSG codes, a national grid, datum, accuracy and area of use, through VL.PROJ. UTM: not yet |
 | **4** Displaying Geospatial Data | single symbol vs **categorised by attribute value**; layer order; legend naming | spine 07 partly; the categorised half **covered 2026-09-06 by `Prompt Paint by numbers`** (choropleth, linear-vs-log, the counts-on-areas lie named) |
 | **5** Creating Geospatial Data | digitising | **out of scope** — `Mapsui.Nts.Editing` is not wrapped |
 | **6** Remote Sensing and Analysis | imagery interpretation | **out of scope** — another field |
@@ -257,7 +257,8 @@ anything new."
 
 **Chapters 3–7 — one question, one lesson each so far**: 3.1 projections (former 10), 4.1 the
 spatial index (11), 5.1 fields (12), 6.1 networks (13), 7.1 data access (14). A thin chapter is a
-labelled growth slot: reprojection lands in chapter 3 when it unblocks, raster/DEM in 5, more
+labelled growth slot: reprojection landed in chapter 3 as **3.2 Whose metres are these**
+(2026-11-15, when VL.PROJ was published and unblocked it), raster/DEM lands in 5, more
 network in 6, and chapter 7's lessons are earned by the laboratory (ACT-IV-LAB.md).
 
 **Single-package spine lessons use the exemption written into this pack's rules** — chapter 1 is
@@ -299,7 +300,7 @@ people actually chose to make.
 | rank | missing | blocks |
 |---|---|---|
 | 1 | ~~**`GradientTheme`**~~ — **closed 2026-08-23** as `StyleByValue` (vl-mapsui). Was: colour driven by an attribute value | unblocked: Polygons, Choropleth, Population, Heat, Urban, most thematic work — and GST 101 Lab 4's categorised half. Multi-stop `ColorBlend` ramps remain the follow-up |
-| 2 | **Reprojection** (`VL.ProjNet`) | Projections — a prompt in *every* year — plus *North is not always up* and *Antarctica*. Nothing in the four packages reprojects; `SphericalMercator` is used internally and never exposed |
+| 2 | **Reprojection** (`VL.ProjNet`) | Projections — a prompt in *every* year — plus *North is not always up* and *Antarctica*. Nothing in the four packages reprojects; `SphericalMercator` is used internally and never exposed. **Closed 2026-11-14 by VL.PROJ** (PROJ 9.5 through SharpProj, not ProjNet): `Reproject`, `CRS`; first consumer Tutorial 3.2 |
 | 3 | **Image markers** (`SymbolType.Image`) | Icons. Needs `BitmapRegistry` |
 | 4 | **Layer opacity, basemap recolouring** | Vintage style, Black, most aesthetic prompts |
 | 5 | **Map as texture, and a transformable map layer** | the entire vvvv-native shader angle |
@@ -312,7 +313,7 @@ chapters. Where each stands, so nobody re-derives it:
 | brief chapter | bucket | detail |
 |---|---|---|
 | 1–4 geometry, data, questions, transforms | ✅ **built** | Act I, chapters 01–05. Feature construction unlocked by `NTS.Feature` (2026-08-22); `Touches/Overlaps/Crosses`, `ConvexHull/Simplify`, `Voronoi/Delaunay` arrive per vl-nettopologysuite's roadmap rule — when a chapter needs them |
-| 5 coordinates have meaning | ⛔ **blocked** | nothing in the family reprojects (gap rank 2). Future `VL.ProjNet`; full salvage material in retired `vvvv-gis` (`ProjectionNodes.cs`). Natural slot: the hinge between the acts, with chapter 08 |
+| 5 coordinates have meaning | ✅ **Tutorial 3.2, 2026-11-15** (was ⛔ blocked) | VL.PROJ reprojects. Before that: nothing in the family reprojects (gap rank 2). Future `VL.ProjNet`; full salvage material in retired `vvvv-gis` (`ProjectionNodes.cs`). Natural slot: the hinge between the acts, with chapter 08 |
 | 6 maps | ✅ **is Act II** | chapters 06–09. Its thematic half unblocked 2026-08-23 by `StyleByValue` (was gap rank 1) — a choropleth prompt or chapter is now buildable |
 | 7 raster as field | 📦 **new territory** | zero support: no GeoTIFF, no DEM, no sampling. Do not promise |
 | 8 find things fast | 🔧 **waiting** | `STRtree` sits in vl-nettopologysuite's roadmap "Later" with the ProcessNode caveat; the brief's 100k-points timing demo is that node's acceptance test — build both together |

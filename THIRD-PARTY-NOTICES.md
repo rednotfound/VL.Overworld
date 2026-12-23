@@ -228,3 +228,15 @@ Natural Earth is **public domain** (their terms: "No permission is needed to use
 Crediting the authors is unnecessary."). Credited anyway, in the chapter text and here. POP_EST is
 Natural Earth's own population estimate; treat it as illustrative, not authoritative.
 
+
+## The 44 buildings typed into `Tutorial 3.2`
+
+**3DBAG**, tile `9-284-556` (Delft, around TU Delft), release `v20250903`, LoD 0 footprints of the
+44 buildings within 200 m of RD 85065 446394, extracted on 2026-11-11 for VL.PROJ's acceptance test
+(`vl-proj\tools\acceptance\cityjson_footprints.py`) and rounded to 0.1 m here. Coordinates are
+EPSG:28992 (Amersfoort / RD New), which is the point of the lesson. 12.6 KB, held in a String IOBox;
+no file is shipped.
+
+**CC BY 4.0**, © 3DGI and TU Delft 3D geoinformation (https://3dbag.nl). Credited in the chapter text
+and here. The lesson's proof - the shapes landing on OpenStreetMap's buildings - works because
+OpenStreetMap's Dutch buildings were imported from the same register (BAG) that 3DBAG is built on.

@@ -1,0 +1,325 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document xmlns:p="property" xmlns:r="reflection" Id="Fcka1hSF4u5UN5Oh4zBIMm" LanguageVersion="2025.7.4" Version="0.128">
+  <NugetDependency Id="VngmHoGfgDnNEJr4CrNIBE" Location="VL.CoreLib" Version="2025.7.4" />
+  <NugetDependency Id="DPVOIsSLihpuoAwdHUmmMf" Location="VL.Skia" Version="2025.7.4" />
+  <NugetDependency Id="H6wRXX7XO7hPKsy4vcM0Cm" Location="VL.NetTopologySuite" Version="0.0.0" />
+  <NugetDependency Id="CU7s92gWlheWU2hqcSciVo" Location="VL.PROJ" Version="0.0.0" />
+  <Patch Id="RXCXHMMbXKoO9BtxB6JtTV">
+    <Canvas Id="L8ALQPtRwOl40JXq6TuAtd" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
+    <!--
+
+    ************************ Application ************************
+
+-->
+    <Node Name="Application" Bounds="100,100" Id="RF1qnqNP1dsPxvYogKgvxG">
+      <p:NodeReference>
+        <Choice Kind="ContainerDefinition" Name="Process" />
+        <CategoryReference Kind="Category" Name="Primitive" />
+      </p:NodeReference>
+      <Patch Id="KEUxr8PlVCOwQKDRIYlwNj">
+        <Canvas Id="PN7MeTuIZkXPCqViMJOZFH" CanvasType="Group">
+          <Pad Id="LWiicbOBteBgrKYNNayRZN" Bounds="-820,-120,660,1650" ShowValueBox="true" isIOBox="true" Value="3.2 - Whose metres are these.&#xD;&#xA;&#xD;&#xA;ONE KNOB: THE NUMBER 28992. It says whose metres the box at the top is written in.&#xD;&#xA;&#xD;&#xA;That box holds 44 buildings in Delft. Look at the numbers: 85065, 446394. No longitude is&#xD;&#xA;85065. These are METRES, counted east and north from a corner the Dutch surveyors agreed&#xD;&#xA;on, and every Dutch dataset is written this way.&#xD;&#xA;&#xD;&#xA;Three steps bring them to the map:&#xD;&#xA;&#xD;&#xA;  SetSRID     NAMES the numbers. 28992 is the Dutch grid. Nothing moves.&#xD;&#xA;  Reproject   MOVES them. It reads the name and rewrites every coordinate as longitude and&#xD;&#xA;              latitude - the numbers the map takes.&#xD;&#xA;  Geometry    draws them, like any shape since chapter 2.&#xD;&#xA;&#xD;&#xA;READ IN AND OUT. One building, two addresses: Dutch metres going in, degrees coming out.&#xD;&#xA;Neither is more true than the other. They are the same corner of the same street.&#xD;&#xA;&#xD;&#xA;NOW SWITCH FETCH ON. Nothing is asked of the network until you do. OpenStreetMap arrives&#xD;&#xA;under the shapes - and they sit exactly on the map's own buildings. That is the proof.&#xD;&#xA;OpenStreetMap drew its Dutch buildings from the same national register, so a transformation&#xD;&#xA;that was off by ten metres would show as an outline ten metres off. ACCURACY is what the&#xD;&#xA;engine itself promises, in metres.&#xD;&#xA;&#xD;&#xA;PLAY&#xD;&#xA;  Type 31370 into the knob. That is Belgium's grid. The numbers in the box did not change&#xD;&#xA;  - you only told a different story about them - and the buildings leave Delft. OUT says&#xD;&#xA;  where they went. MESSAGE says what the engine thinks of it.&#xD;&#xA;&#xD;&#xA;  Type 0. Zero means NOBODY SAID. Reproject will not guess: SUCCESS goes off and nothing&#xD;&#xA;  is drawn. A wrong name puts you in the wrong country. No name puts you nowhere.&#xD;&#xA;&#xD;&#xA;  Put 28992 back.&#xD;&#xA;&#xD;&#xA;WHAT HAPPENED?&#xD;&#xA;  A coordinate is two numbers and a promise about what they count. The box carried the&#xD;&#xA;  numbers. The promise - 28992 - was not in it. It had to come from you. Files lose it all&#xD;&#xA;  the time, and the numbers that remain look perfectly healthy.&#xD;&#xA;&#xD;&#xA;  NAMING AND MOVING ARE DIFFERENT ACTS. SetSRID changes the promise and leaves the numbers.&#xD;&#xA;  Reproject changes the numbers and keeps the place. Using one where you meant the other is&#xD;&#xA;  the most common mistake in the whole subject, and it never raises an error: you just end&#xD;&#xA;  up somewhere else.&#xD;&#xA;&#xD;&#xA;GIS WORDS&#xD;&#xA;  CRS           coordinate reference system - the promise&#xD;&#xA;  EPSG code     its catalogue number. 28992 the Dutch grid (RD New), 4326 the degrees a GPS&#xD;&#xA;                gives, 3857 Web Mercator&#xD;&#xA;  SRID          where a geometry keeps that number&#xD;&#xA;  reproject     rewrite coordinates from one CRS into another. Also called transform&#xD;&#xA;  datum         the model of the earth a CRS hangs on. The Dutch grid and GPS hang on&#xD;&#xA;                different ones, which is why this is not one line of arithmetic the way&#xD;&#xA;                chapter 3.1's three projections were&#xD;&#xA;  accuracy      what a transformation promises, in metres&#xD;&#xA;  area of use   where a CRS is meant to be used. Outside it the arithmetic still answers,&#xD;&#xA;                and the answer is nonsense&#xD;&#xA;&#xD;&#xA;  THE GAP 3.1 NAMED, CLOSED: this lesson uses VL.PROJ, which brings PROJ - the engine QGIS&#xD;&#xA;  and PostGIS use. Any CRS with an EPSG number works. Windows x64 only.&#xD;&#xA;&#xD;&#xA;CREATIVE CONNECTION&#xD;&#xA;  You know this from colour. 255, 128, 0 means nothing until someone says sRGB. ASSIGN a&#xD;&#xA;  different profile and the same numbers become a different orange. CONVERT to a profile&#xD;&#xA;  and the numbers change while the orange stays. Assign is SetSRID. Convert is Reproject.&#xD;&#xA;&#xD;&#xA;THE DATA: 44 building footprints from 3DBAG (3DGI and TU Delft 3D geoinformation),&#xD;&#xA;CC BY 4.0, tile 9-284-556.&#xD;&#xA;&#xD;&#xA;NEXT - three directions, no order:&#xD;&#xA;  Tutorial 3.1                          why there is more than one flattening at all&#xD;&#xA;  Explanation The map is not to scale   what the map's own projection does to a metre&#xD;&#xA;  your own data                         find its EPSG code at epsg.io, type it into the knob">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">11</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="FIvmE4XBTOOPrFzmTsnn7m" Comment="" Bounds="62,-60,420,15" ShowValueBox="true" isIOBox="true" Value="MULTIPOLYGON (((84908.6 446453.4, 84905.3 446458.7, 84894.7 446452.0, 84898.0 446447.0, 84908.3 446451.6, 84908.1 446452.0, 84908.5 446453.4, 84908.6 446453.4)), ((84956.5 446527.0, 84963.4 446530.1, 84963.5 446530.0, 84963.8 446530.2, 84963.1 446531.6, 84964.7 446532.3, 84961.8 446538.4, 84959.5 446537.3, 84955.4 446538.9, 84954.6 446536.7, 84954.0 446536.5, 84953.6 446537.4, 84952.6 446537.8, 84951.7 446537.3, 84951.3 446536.4, 84951.7 446535.4, 84951.1 446535.2, 84949.0 446536.0, 84947.4 446531.7, 84949.5 446530.9, 84952.8 446523.8, 84957.1 446525.7, 84956.5 446527.0)), ((85022.4 446557.9, 85024.1 446554.2, 85025.8 446555.0, 85028.8 446548.6, 85036.8 446552.3, 85035.9 446554.1, 85038.4 446555.2, 85036.0 446560.4, 85029.6 446557.5, 85028.2 446560.5, 85022.4 446557.9)), ((84951.1 446514.7, 84953.5 446509.8, 84956.3 446511.2, 84953.9 446516.1, 84953.8 446516.1, 84952.7 446518.3, 84951.0 446517.5, 84952.1 446515.2, 84951.1 446514.7)), ((84985.3 446548.7, 84987.4 446544.0, 84990.1 446545.2, 84988.1 446549.9, 84985.3 446548.7)), ((84968.6 446541.2, 84965.8 446539.9, 84964.7 446542.4, 84962.7 446541.5, 84965.9 446534.4, 84970.7 446536.6, 84968.6 446541.2)), ((84951.1 446541.8, 84956.8 446539.6, 84958.1 446543.0, 84952.4 446545.2, 84951.1 446541.8)), ((84926.2 446412.2, 84926.9 446410.8, 84928.7 446411.7, 84928.1 446413.1, 84926.2 446412.2)), ((84901.2 446430.8, 84898.7 446429.6, 84899.9 446427.2, 84902.4 446428.4, 84901.2 446430.8)), ((84882.4 446444.2, 84883.9 446440.9, 84887.4 446442.4, 84885.3 446445.9, 84886.1 446446.5, 84886.1 446446.5, 84882.4 446444.2)), ((84906.7 446434.9, 84908.4 446431.6, 84920.1 446437.5, 84918.9 446439.9, 84917.6 446440.4, 84917.5 446440.6, 84909.1 446436.2, 84909.1 446436.2, 84906.7 446434.9)), ((84924.6 446426.6, 84923.3 446429.1, 84924.4 446429.7, 84923.8 446430.7, 84911.6 446424.3, 84913.4 446420.7, 84924.6 446426.6)), ((85206.9 446490.6, 85191.8 446484.3, 85191.6 446484.6, 85191.3 446484.5, 85195.5 446474.2, 85195.8 446474.3, 85195.7 446474.6, 85210.9 446480.9, 85206.9 446490.6)), ((84902.1 446463.8, 84901.9 446464.0, 84902.1 446465.1, 84901.1 446466.6, 84900.1 446466.9, 84898.6 446469.2, 84895.1 446466.9, 84889.8 446463.5, 84888.1 446462.4, 84891.6 446457.1, 84902.1 446463.8)), ((84882.8 446474.2, 84884.5 446471.6, 84885.6 446472.3, 84888.0 446468.7, 84886.9 446467.9, 84889.8 446463.5, 84895.1 446466.9, 84892.4 446471.1, 84893.6 446471.9, 84891.7 446474.8, 84893.5 446476.1, 84893.0 446476.9, 84893.4 446477.1, 84894.2 446478.3, 84894.0 446479.6, 84892.9 446480.3, 84891.5 446480.1, 84891.1 446479.9, 84890.5 446480.7, 84888.6 446479.4, 84886.7 446482.4, 84881.6 446478.9, 84880.7 446480.4, 84874.9 446476.5, 84877.3 446472.9, 84881.5 446475.7, 84881.1 446476.4, 84882.4 446477.3, 84883.9 446475.0, 84882.8 446474.2)), ((84905.3 446458.7, 84904.1 446460.7, 84904.3 446461.7, 84903.4 446463.1, 84902.3 446463.4, 84902.1 446463.8, 84891.7 446457.1, 84893.4 446454.5, 84893.2 446454.4, 84894.6 446452.2, 84894.5 446452.1, 84894.7 446452.0, 84905.3 446458.7)), ((84923.8 446430.7, 84923.3 446431.8, 84922.2 446431.3, 84921.0 446433.8, 84911.7 446428.8, 84913.4 446425.2, 84923.8 446430.7)), ((84904.2 446429.5, 84906.0 446426.0, 84910.0 446428.0, 84912.1 446429.0, 84921.0 446433.8, 84921.4 446435.1, 84920.1 446437.5, 84904.2 446429.5)), ((84926.5 446423.1, 84924.6 446426.6, 84912.3 446420.1, 84914.1 446416.6, 84926.5 446423.1)), ((84928.0 446415.7, 84926.5 446418.7, 84928.3 446419.6, 84928.1 446420.0, 84928.9 446420.4, 84927.4 446423.1, 84926.6 446422.7, 84926.5 446423.1, 84914.1 446416.6, 84917.1 446410.9, 84920.3 446412.5, 84920.7 446411.7, 84928.0 446415.7)), ((85119.4 446329.3, 85119.4 446329.3, 85119.2 446329.8, 85153.1 446343.7, 85156.5 446335.3, 85159.6 446336.5, 85156.1 446345.0, 85159.1 446346.3, 85159.1 446346.4, 85182.4 446356.0, 85182.3 446356.3, 85197.9 446362.7, 85197.8 446362.8, 85198.2 446363.0, 85198.3 446362.8, 85202.0 446364.3, 85197.4 446375.2, 85194.2 446373.8, 85183.5 446399.9, 85158.8 446389.5, 85157.6 446392.2, 85158.2 446392.4, 85152.4 446406.2, 85151.9 446406.0, 85149.0 446413.0, 85149.6 446413.2, 85141.1 446433.8, 85144.6 446435.3, 85145.2 446433.9, 85162.9 446441.3, 85157.7 446453.8, 85154.4 446452.5, 85149.1 446465.3, 85061.7 446429.1, 85100.8 446334.4, 85096.5 446332.7, 85100.9 446322.0, 85105.2 446323.8, 85105.3 446323.5, 85105.3 446323.5, 85108.0 446317.1, 85108.1 446317.2, 85108.2 446316.8, 85122.0 446322.5, 85121.9 446322.9, 85122.0 446323.0, 85119.4 446329.3)), ((85098.0 446484.1, 85094.0 446493.8, 85092.0 446492.9, 85096.0 446483.2, 85094.3 446482.5, 85094.3 446482.6, 85088.2 446477.3, 85087.4 446476.8, 85085.7 446475.7, 85084.0 446474.8, 85083.1 446474.3, 85082.3 446473.8, 85080.8 446472.4, 85080.1 446471.7, 85079.5 446470.9, 85078.9 446470.1, 85076.3 446465.9, 85076.7 446464.7, 85076.9 446464.8, 85080.7 446455.6, 85116.0 446470.2, 85108.5 446488.4, 85098.0 446484.1)), ((84892.9 446310.9, 84900.7 446290.0, 84966.6 446314.6, 84962.3 446326.2, 84974.0 446330.5, 84962.4 446361.9, 84950.6 446357.6, 84951.8 446354.4, 84885.9 446330.1, 84892.9 446310.9)), ((84936.9 446508.3, 84936.8 446507.9, 84937.2 446506.9, 84939.1 446506.2, 84940.2 446506.7, 84940.4 446507.1, 84944.5 446505.5, 84948.1 446515.2, 84948.1 446515.2, 84949.1 446517.9, 84946.4 446518.8, 84946.3 446518.7, 84943.7 446519.7, 84942.8 446517.2, 84939.8 446518.3, 84936.2 446508.6, 84936.9 446508.3)), ((84980.4 446537.7, 84984.6 446528.6, 84985.7 446529.2, 84986.1 446528.5, 84989.7 446530.2, 84989.5 446530.8, 84990.5 446531.2, 84989.7 446533.2, 84990.1 446533.3, 84989.4 446534.8, 84990.1 446536.6, 84990.6 446536.8, 84988.2 446542.1, 84985.3 446540.8, 84985.6 446540.0, 84980.4 446537.7)), ((84880.3 446449.0, 84882.4 446444.2, 84886.1 446446.5, 84883.5 446450.8, 84880.3 446449.0)), ((85020.3 446552.7, 85018.7 446556.1, 85021.2 446557.2, 85019.0 446562.1, 85008.6 446557.5, 85014.7 446543.9, 85016.7 446544.8, 85017.3 446543.5, 85019.1 446544.3, 85019.2 446544.0, 85021.5 446545.0, 85021.4 446545.3, 85022.2 446545.7, 85021.6 446547.0, 85021.9 446547.1, 85021.5 446548.1, 85021.2 446547.9, 85019.2 446552.2, 85020.3 446552.7)), ((84971.8 446534.8, 84974.3 446529.5, 84974.8 446529.7, 84976.7 446529.1, 84977.4 446527.6, 84977.7 446527.8, 84978.6 446525.9, 84984.6 446528.6, 84980.4 446537.7, 84975.1 446535.3, 84974.8 446536.1, 84971.8 446534.8)), ((85204.7 446556.0, 85204.9 446555.5, 85205.0 446555.6, 85205.0 446555.5, 85215.9 446528.9, 85212.7 446527.6, 85212.5 446527.9, 85207.6 446525.8, 85191.7 446519.2, 85191.9 446518.9, 85188.5 446517.5, 85177.4 446544.1, 85177.4 446544.1, 85177.5 446544.2, 85177.3 446544.6, 85162.8 446538.6, 85162.9 446538.1, 85163.0 446538.2, 85182.3 446491.5, 85182.3 446491.5, 85182.5 446491.1, 85197.0 446497.1, 85196.9 446497.2, 85200.1 446498.5, 85200.2 446498.4, 85221.1 446507.1, 85219.6 446510.8, 85222.9 446512.1, 85224.2 446508.9, 85224.2 446508.8, 85224.4 446508.4, 85238.9 446514.4, 85238.7 446514.9, 85238.7 446514.8, 85233.0 446528.4, 85219.4 446561.5, 85219.4 446561.5, 85219.2 446561.9, 85204.7 446556.0)), ((85116.1 446519.1, 85118.3 446513.8, 85105.9 446508.6, 85104.5 446511.8, 85106.2 446512.5, 85106.0 446512.9, 85036.8 446484.3, 85039.7 446477.4, 85041.8 446472.2, 85043.9 446473.1, 85045.0 446470.4, 85044.9 446470.4, 85057.7 446439.4, 85062.9 446441.6, 85062.8 446441.6, 85064.5 446442.3, 85064.6 446442.3, 85069.8 446444.4, 85056.9 446475.3, 85056.7 446475.2, 85055.7 446477.9, 85104.4 446498.1, 85104.5 446497.9, 85104.7 446497.7, 85104.9 446497.6, 85105.1 446497.5, 85105.3 446497.5, 85105.5 446497.4, 85105.8 446497.5, 85106.0 446497.5, 85106.2 446497.7, 85106.3 446497.8, 85106.5 446497.9, 85106.6 446498.1, 85106.7 446498.4, 85106.7 446498.6, 85106.7 446498.8, 85106.7 446499.0, 85109.5 446500.2, 85110.0 446498.9, 85109.2 446498.6, 85114.8 446484.8, 85128.6 446490.4, 85122.9 446504.2, 85122.1 446503.9, 85121.6 446505.2, 85126.8 446507.3, 85129.5 446500.7, 85131.2 446501.3, 85136.7 446488.0, 85138.4 446488.7, 85143.7 446475.9, 85143.4 446475.7, 85143.7 446475.1, 85156.6 446480.5, 85156.3 446481.1, 85156.1 446481.0, 85137.0 446527.1, 85137.3 446527.2, 85137.0 446527.8, 85116.1 446519.1)), ((85036.5 446252.0, 85039.0 446246.4, 85041.3 446240.7, 85036.4 446238.7, 85045.4 446217.0, 85073.4 446228.6, 85085.7 446232.2, 85107.8 446236.1, 85098.8 446257.8, 85086.1 446255.5, 85078.9 446272.9, 85060.7 446260.2, 85058.0 446266.9, 85036.5 446252.0)), ((85113.5 446219.4, 85110.7 446218.3, 85106.6 446228.0, 85072.0 446213.6, 85070.3 446217.8, 85055.5 446211.6, 85062.3 446195.3, 85069.6 446177.5, 85084.3 446183.5, 85079.8 446194.6, 85080.2 446194.8, 85080.2 446195.0, 85081.8 446195.6, 85081.9 446195.5, 85082.3 446195.7, 85082.2 446195.8, 85090.1 446199.0, 85090.1 446198.9, 85090.5 446199.1, 85090.5 446199.2, 85092.1 446199.9, 85092.2 446199.7, 85092.2 446199.8, 85092.6 446199.9, 85092.5 446200.1, 85100.3 446203.3, 85100.4 446203.2, 85100.7 446203.3, 85100.7 446203.4, 85102.4 446204.1, 85102.5 446204.0, 85103.1 446204.3, 85104.9 446199.6, 85119.2 446205.4, 85113.5 446219.4)), ((84994.3 446547.9, 84999.9 446535.5, 85008.3 446539.3, 85003.9 446548.9, 85006.7 446550.3, 85004.0 446556.1, 85001.0 446554.7, 85001.6 446553.5, 84996.9 446551.4, 84997.8 446549.5, 84994.3 446547.9)), ((84941.7 446400.1, 84941.6 446400.0, 84941.0 446401.2, 84935.1 446398.2, 84935.4 446397.9, 84928.2 446394.4, 84921.1 446408.7, 84913.6 446405.1, 84908.8 446414.7, 84903.5 446412.3, 84899.6 446421.2, 84854.8 446401.3, 84882.1 446339.8, 84902.1 446347.0, 84896.4 446362.5, 84898.6 446363.3, 84903.7 446349.5, 84937.2 446362.1, 84937.4 446361.5, 84938.2 446361.9, 84938.0 446362.4, 84944.7 446365.8, 84944.8 446365.5, 84946.1 446366.1, 84945.8 446366.6, 84947.4 446367.4, 84947.6 446366.9, 84948.7 446367.4, 84948.5 446367.7, 84955.3 446370.8, 84955.4 446370.7, 84956.2 446371.1, 84956.1 446371.2, 84956.2 446371.3, 84955.4 446372.8, 84955.6 446372.8, 84945.4 446392.9, 84941.7 446400.1), (84915.8 446382.9, 84923.6 446385.8, 84925.5 446384.9, 84925.7 446385.0, 84934.7 446367.4, 84931.7 446366.3, 84931.5 446366.4, 84931.4 446366.4, 84931.1 446366.5, 84930.9 446366.5, 84930.6 446366.4, 84930.5 446366.4, 84930.3 446366.3, 84930.1 446366.1, 84930.0 446366.1, 84929.9 446365.9, 84929.8 446365.8, 84929.7 446365.5, 84924.2 446363.5, 84923.7 446365.0, 84920.3 446363.7, 84914.3 446379.5, 84915.8 446382.9)), ((84957.3 446451.8, 85000.3 446347.9, 85007.2 446350.8, 84994.3 446381.9, 85015.3 446390.6, 85025.7 446365.7, 85025.6 446365.7, 85030.3 446354.5, 85063.7 446368.3, 85059.0 446379.6, 85058.9 446379.6, 85053.3 446393.4, 85047.7 446391.2, 85022.8 446380.8, 85018.2 446391.9, 85051.8 446405.8, 85021.7 446478.5, 84957.3 446451.8)), ((85006.7 446324.4, 85012.4 446310.4, 85061.2 446330.5, 85075.6 446295.4, 85093.5 446302.8, 85073.2 446351.9, 85006.7 446324.4)), ((85019.6 446293.2, 85026.9 446275.3, 85058.8 446288.4, 85051.5 446306.3, 85019.6 446293.2)), ((85206.4 446465.6, 85170.8 446450.9, 85172.2 446447.5, 85207.8 446462.2, 85206.4 446465.6)), ((85186.7 446392.0, 85194.2 446373.8, 85197.4 446375.2, 85201.9 446364.5, 85213.7 446369.4, 85217.4 446360.5, 85246.2 446372.4, 85242.5 446381.4, 85255.1 446386.6, 85243.2 446415.4, 85230.6 446410.2, 85226.4 446420.3, 85197.6 446408.4, 85201.8 446398.3, 85186.7 446392.0)), ((84885.6 446331.0, 84885.3 446330.9, 84886.0 446329.0, 84880.6 446327.0, 84880.4 446327.5, 84880.1 446327.4, 84880.5 446326.4, 84879.5 446326.0, 84879.4 446326.2, 84879.3 446326.3, 84879.1 446326.5, 84879.0 446326.6, 84878.9 446326.6, 84878.7 446326.7, 84878.5 446326.8, 84878.3 446326.8, 84878.1 446326.8, 84878.0 446326.8, 84877.9 446326.8, 84877.6 446326.7, 84877.4 446326.6, 84877.2 446326.4, 84877.1 446326.3, 84877.0 446326.2, 84876.9 446325.8, 84876.8 446325.6, 84876.8 446325.5, 84876.8 446325.2, 84876.8 446325.1, 84876.9 446324.9, 84877.9 446322.0, 84877.8 446322.0, 84878.2 446321.1, 84878.3 446321.2, 84879.3 446318.3, 84879.2 446318.3, 84881.3 446312.7, 84881.6 446312.8, 84881.2 446313.8, 84884.7 446315.0, 84885.0 446314.2, 84884.9 446314.1, 84885.3 446313.0, 84885.6 446313.1, 84885.4 446313.7, 84891.4 446314.2, 84892.7 446310.8, 84892.9 446310.9, 84885.9 446330.1, 84885.6 446331.0)), ((84903.7 446424.9, 84905.6 446421.1, 84908.2 446422.5, 84906.4 446426.2, 84903.7 446424.9)), ((84905.6 446421.1, 84907.4 446417.6, 84910.4 446419.1, 84908.7 446422.7, 84905.6 446421.1)), ((84901.9 446424.0, 84906.5 446413.6, 84908.8 446414.7, 84903.7 446424.9, 84901.9 446424.0)), ((84884.0 446452.2, 84880.5 446457.6, 84877.6 446455.7, 84880.1 446449.8, 84884.0 446452.2)))">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Pad Id="VAr9lB7PMW2eOn8dvcgMGS" Bounds="500,-65,520,26" ShowValueBox="true" isIOBox="true" Value="&lt;- 44 BUILDINGS IN DELFT. Metres on the Dutch grid, not degrees.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,-20,90,19" Id="BuAmyZu19y1dz558F33IaY">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="FromWKT" />
+            </p:NodeReference>
+            <Pin Id="G2w3FBeHEtveH9nyjfVOfx" Name="WKT" Kind="InputPin" />
+            <Pin Id="V7SButyfurLiBzQIqZjEj9" Name="Result" Kind="OutputPin" />
+            <Pin Id="J2KvwsRWAHr2Yp6eOfR37T" Name="Success" Kind="OutputPin" />
+          </Node>
+          <Pad Id="R4MgPtrWEEbuhDd8phREIY" Comment="SRID" Bounds="127,18,90,26" ShowValueBox="true" isIOBox="true" Value="28992">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="Integer32" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">14</p:fontsize>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="KTS0efSXiaAn2A4vvr5P3w" Bounds="290,14,560,44" ShowValueBox="true" isIOBox="true" Value="&lt;- THE ONLY KNOB: whose metres are these? 28992 is the Dutch grid.&#xD;&#xA;   Try 31370 (Belgium's grid). Try 0 (nobody said).">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,70,70,19" Id="TWFsLc1rjaOQOw3p4xYfhs">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="SetSRID" />
+            </p:NodeReference>
+            <Pin Id="Ul7MILHJ3zA8WflFDGhJTw" Name="Geometry" Kind="InputPin" />
+            <Pin Id="AA3B7bVG6pUzQ5KKHJeE1v" Name="SRID" Kind="InputPin" />
+            <Pin Id="M2LO8ZAx4JKg9dAGDDsQw9" Name="Output" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="430,110,70,19" Id="IdCO1Fe2EVLja6TSPIMiHY">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Centroid" />
+            </p:NodeReference>
+            <Pin Id="ND6NQKufuvqmnoHY3F1AVb" Name="Geometry" Kind="InputPin" />
+            <Pin Id="UlgKAi6IWcPBrLMQ6wu6QF" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="430,150,80,19" Id="ABp8S5RALunthHtx0trDPH">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="ToWKT" />
+            </p:NodeReference>
+            <Pin Id="QtqjIIsgfKQaUhOXhym9Kp" Name="Geometry" Kind="InputPin" />
+            <Pin Id="DzAJxse8TqQtrCuQBAPBzp" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="Rppvc8udBHOH3MEpY4JTsL" Comment="IN" Bounds="432,190,560,26" ShowValueBox="true" isIOBox="true">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">14</p:fontsize>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,250,120,19" Id="LvdtVUjOWa5JiBSFw80Iuj">
+            <p:NodeReference LastCategoryFullName="PROJ" LastDependency="VL.PROJ.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Reproject" />
+              <PinReference Kind="InputPin" Name="To SRID" />
+            </p:NodeReference>
+            <Pin Id="KUGe1rYYGdslzEVDolrIe2" Name="Geometry" Kind="InputPin" />
+            <Pin Id="KL5130UVx7cn1cUbAv5Imk" Name="To SRID" Kind="InputPin" DefaultValue="4326">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Integer32" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="FDlAWKrIXtPENiIzaixBUh" Name="Output" Kind="OutputPin" />
+            <Pin Id="QKwx3XuHkwxy6gwJkLHgXi" Name="Success" Kind="OutputPin" />
+            <Pin Id="PMMHxcopy1jWDvsYvURgzb" Name="Message" Kind="OutputPin" />
+            <Pin Id="OImD079vIxKznNlBjPe5UE" Name="Accuracy" Kind="OutputPin" />
+          </Node>
+          <Pad Id="UDhrpv6VB7zpBqDd57Lo9w" Comment="Accuracy" Bounds="180,295,50,15" ShowValueBox="true" isIOBox="true" />
+          <Pad Id="COBQBs3BMuutgPudgGYPV9" Comment="Message" Bounds="140,325,270,84" ShowValueBox="true" isIOBox="true">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="H239qzyqTIN6xScz9V7E0o" Comment="Success" Bounds="100,425,35,15" ShowValueBox="true" isIOBox="true" />
+          <Node Bounds="430,280,70,19" Id="R315pAmV88F0zkTLU8Rqcj">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.Geometry" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Centroid" />
+            </p:NodeReference>
+            <Pin Id="FmdeJfEFL7b8XhTRPoy0uw" Name="Geometry" Kind="InputPin" />
+            <Pin Id="QX0Mfk0tMPtPoPpLjOLkV3" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="430,320,80,19" Id="GxvQDWOydhpEQv4qfostn4">
+            <p:NodeReference LastCategoryFullName="NetTopologySuite.IO" LastDependency="VL.NetTopologySuite.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="ToWKT" />
+            </p:NodeReference>
+            <Pin Id="K96Ew3u1bp4Q267EBBBLqf" Name="Geometry" Kind="InputPin" />
+            <Pin Id="F2LWsXszsU7ABZP3KKwsTw" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="TuKLEhENf2BXQCvoMWMZ2V" Comment="OUT" Bounds="432,360,560,26" ShowValueBox="true" isIOBox="true">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">14</p:fontsize>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="60,470,39,19" Id="D9p13ddWgHtghgIk2p74X8">
+            <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Cons" />
+              <CategoryReference Kind="RecordType" Name="Spread" NeedsToBeDirectParent="true" />
+            </p:NodeReference>
+            <Pin Id="G4vlZM5gxLOwEWsNflTc3A" Name="Input" Kind="InputPin" />
+            <Pin Id="LPJK5mnbv7ds3fPhaSJBNQ" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="60,520,110,19" Id="ORIAWrjMuryWNqO1nr7vdp">
+            <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="Geometry" />
+              <PinReference Kind="InputPin" Name="Fill Color" />
+              <PinReference Kind="InputPin" Name="Line Color" />
+            </p:NodeReference>
+            <Pin Id="Ql25aYXu7szz5leMeDoe1A" Name="Geometries" Kind="InputPin" />
+            <Pin Id="LevVJHOQEyluWomw8P7aSq" Name="Fill Color" Kind="InputPin" DefaultValue="0.15, 0.55, 0.5, 0.55">
+              <p:TypeAnnotation LastCategoryFullName="Color" LastDependency="CoreLibBasics.vl">
+                <Choice Kind="TypeFlag" Name="RGBA" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="BiBsQef3g0KnutQn4tWZUJ" Name="Line Color" Kind="InputPin" DefaultValue="0.15, 0.55, 0.5, 1">
+              <p:TypeAnnotation LastCategoryFullName="Color" LastDependency="CoreLibBasics.vl">
+                <Choice Kind="TypeFlag" Name="RGBA" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="AsGARvckAq6Hu1vBT7kRCy" Name="Result" Kind="OutputPin" />
+            <Pin Id="URFgMEAHqlUZjI1SehlYaZ" Name="Layers Built" Kind="OutputPin" />
+          </Node>
+          <Pad Id="TZHjoDuuAQJoIqm7iZTnMw" Comment="Enabled" Bounds="262,470,35,35" ShowValueBox="true" isIOBox="true" Value="False">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="ImmutableTypeFlag" Name="Boolean" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:buttonmode p:Assembly="VL.UI.Forms" p:Type="VL.HDE.PatchEditor.Editors.ButtonModeEnum">Toggle</p:buttonmode>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="BNyaUb0X3eDQK966r2FJP4" Bounds="360,466,480,44" ShowValueBox="true" isIOBox="true" Value="&lt;- FETCH. Off: nothing leaves this computer; the buildings stand on a bare grid.&#xD;&#xA;   On: OpenStreetMap's tiles arrive under them.">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="260,520,110,19" Id="A2mfoKkNtlKYneMP9cuKT0">
+            <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="OpenStreetMap" />
+            </p:NodeReference>
+            <Pin Id="ArFRQK7KOCEpHVyMIYy3SZ" Name="Enabled" Kind="InputPin" />
+            <Pin Id="DayQH80bn7a9v7WKNgc9cD" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="460,520,110,19" Id="SYqWpwOsEzqWlvYi2ZMMqR">
+            <p:NodeReference LastCategoryFullName="Mapsui.Layers" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="Graticule" />
+            </p:NodeReference>
+            <Pin Id="U75hFy0Aa9jG0oNJGaseeU" Name="Result" Kind="OutputPin" />
+            <Pin Id="FZIe8iiYAy2RwFB3Hz8rPL" Name="Lines Built" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="260,600,100,19" Id="VJzpkYVcMJsAO6cZbUkqdI">
+            <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="Cons" />
+              <CategoryReference Kind="RecordType" Name="Spread" NeedsToBeDirectParent="true" />
+            </p:NodeReference>
+            <Pin Id="TBTvKIhqELIBgjJ4AR16AX" Name="Input" Kind="InputPin" />
+            <Pin Id="KwRN0QADsNm5XHiTztwqUY" Name="Input 2" Kind="InputPin" />
+            <Pin Id="UNEcqz5CWcRKaoE2vLpZVu" Name="Input 3" Kind="InputPin" />
+            <Pin Id="PYKUsKoqAtwh0lT7cHQWuP" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="IYAfpjfWOX4Qx4L7rrOfe2" Bounds="400,596,420,26" ShowValueBox="true" isIOBox="true" Value="&lt;- drawn in this order: tiles, grid, your buildings on top">
+            <p:TypeAnnotation>
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="260,650,110,19" Id="NAtg7gEat1v2WMwACSc2fz">
+            <p:NodeReference LastCategoryFullName="Mapsui" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="Map" />
+              <PinReference Kind="InputPin" Name="Initial Zoom Level" />
+              <PinReference Kind="InputPin" Name="Initial Center Latitude" />
+              <PinReference Kind="InputPin" Name="Initial Center Longitude" />
+            </p:NodeReference>
+            <Pin Id="P7yKOOnfQxeKJRFzRIzlUS" Name="Layers" Kind="InputPin" />
+            <Pin Id="ObTlFcn2o1bOoTdeJdkuuK" Name="Initial Center Longitude" Kind="InputPin" DefaultValue="4.368754">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float64" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="Au2meLYyStJxm8wSXvLzhu" Name="Initial Center Latitude" Kind="InputPin" DefaultValue="52.001511">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Float64" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="PBomHqPZyPa6KU3wdGgHwb" Name="Initial Zoom Level" Kind="InputPin" DefaultValue="17">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Integer32" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="Dj6yjCrnCx1RPKk3CsW548" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="260,710,130,19" Id="IrchwM4kW9ubl1R8TtPhVL">
+            <p:NodeReference LastCategoryFullName="Mapsui.Skia" LastDependency="VL.Mapsui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="ToSkiaLayer" />
+            </p:NodeReference>
+            <Pin Id="FZyiQLo4BTSRTfuLLxhm4N" Name="Map" Kind="InputPin" />
+            <Pin Id="Kcw73ALQ0c77MylmraddJa" Name="Diagnostics" Kind="InputPin" />
+            <Pin Id="MR81EPFTxsLbVFTM9nb8Od" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="220,770,185,19" Id="OcgMT5RxlMLPSJeyHsVD6c">
+            <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="Renderer" />
+              <PinReference Kind="InputPin" Name="Bound to Document" />
+              <PinReference Kind="InputPin" Name="Bounds" />
+            </p:NodeReference>
+            <Pin Id="Rh4M3vEY8gjC0GubYug279" Name="Bounds" Kind="InputPin" DefaultValue="926, 114, 900, 560">
+              <p:TypeAnnotation LastCategoryFullName="System.Drawing" LastDependency="System.Drawing.dll">
+                <Choice Kind="TypeFlag" Name="Rectangle" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="JPHHWj61xKMIMy1VUZ7Att" Name="Bound to Document" Kind="InputPin" DefaultValue="True">
+              <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+                <Choice Kind="TypeFlag" Name="Boolean" />
+              </p:TypeAnnotation>
+            </Pin>
+            <Pin Id="OXSuSFdlXSkjMaugRsDwSc" Name="Input" Kind="InputPin" />
+          </Node>
+        </Canvas>
+        <Patch Id="TPKa6uqbZz3zMBdiZTc5sA" Name="Create" />
+        <Patch Id="JkpWvEgY6lBz3FYP0dH88u" Name="Update" />
+        <ProcessDefinition Id="URkOE6xT0FRbH8hgg9VkoP">
+          <Fragment Id="NTtM0GVtn5geYuYuHler2h" Patch="TPKa6uqbZz3zMBdiZTc5sA" Enabled="true" />
+          <Fragment Id="P54lDQlyIX3XTryjT0mbT2" Patch="JkpWvEgY6lBz3FYP0dH88u" Enabled="true" />
+        </ProcessDefinition>
+        <Link Id="LfGiNotKXDNVdy9SZkSGfB" Ids="FIvmE4XBTOOPrFzmTsnn7m,G2w3FBeHEtveH9nyjfVOfx" />
+        <Link Id="V2P37BRVjPA4yHur7V4b9Y" Ids="V7SButyfurLiBzQIqZjEj9,Ul7MILHJ3zA8WflFDGhJTw" />
+        <Link Id="FqdrahPCR8qr67GMVuzVpZ" Ids="R4MgPtrWEEbuhDd8phREIY,AA3B7bVG6pUzQ5KKHJeE1v" />
+        <Link Id="ILJCrjNY9sslPkcA109aJj" Ids="M2LO8ZAx4JKg9dAGDDsQw9,ND6NQKufuvqmnoHY3F1AVb" />
+        <Link Id="NGZbLHrv1qyMudk5rtuQVh" Ids="UlgKAi6IWcPBrLMQ6wu6QF,QtqjIIsgfKQaUhOXhym9Kp" />
+        <Link Id="DKEwnZAIbJPYADwzvm3wtx" Ids="DzAJxse8TqQtrCuQBAPBzp,Rppvc8udBHOH3MEpY4JTsL" />
+        <Link Id="HIQPlvGgfunviUEqSNpHqj" Ids="M2LO8ZAx4JKg9dAGDDsQw9,KUGe1rYYGdslzEVDolrIe2" />
+        <Link Id="OaklYh5cjUZKJnLMeO7RaU" Ids="OImD079vIxKznNlBjPe5UE,UDhrpv6VB7zpBqDd57Lo9w" />
+        <Link Id="BTYBg12YRYJ4vbnXqdLmCJ" Ids="PMMHxcopy1jWDvsYvURgzb,COBQBs3BMuutgPudgGYPV9" />
+        <Link Id="VfDHVIM3tHgUuIRJZlAYrf" Ids="QKwx3XuHkwxy6gwJkLHgXi,H239qzyqTIN6xScz9V7E0o" />
+        <Link Id="NzQCajPl178mORJzCYp9i6" Ids="FDlAWKrIXtPENiIzaixBUh,FmdeJfEFL7b8XhTRPoy0uw" />
+        <Link Id="GCFjqRywyYoNaTxHns6Jjs" Ids="QX0Mfk0tMPtPoPpLjOLkV3,K96Ew3u1bp4Q267EBBBLqf" />
+        <Link Id="VjbHqlhp5DH3oSAj7jltf7" Ids="F2LWsXszsU7ABZP3KKwsTw,TuKLEhENf2BXQCvoMWMZ2V" />
+        <Link Id="JbZ1OVgXhaUCx13qd7VKwg" Ids="FDlAWKrIXtPENiIzaixBUh,G4vlZM5gxLOwEWsNflTc3A" />
+        <Link Id="AXdutHup5CyVcjpPYIPvHj" Ids="LPJK5mnbv7ds3fPhaSJBNQ,Ql25aYXu7szz5leMeDoe1A" />
+        <Link Id="SY2i9dbg5yfzOZyMIRu5kx" Ids="TZHjoDuuAQJoIqm7iZTnMw,ArFRQK7KOCEpHVyMIYy3SZ" />
+        <Link Id="MEYMLRXChBR8nwq6Qyb819" Ids="DayQH80bn7a9v7WKNgc9cD,TBTvKIhqELIBgjJ4AR16AX" />
+        <Link Id="Bzgo2ogBQHez1ZgY00IOUs" Ids="U75hFy0Aa9jG0oNJGaseeU,KwRN0QADsNm5XHiTztwqUY" />
+        <Link Id="Pb7ptcPNeCJ4akcBBqA5BY" Ids="AsGARvckAq6Hu1vBT7kRCy,UNEcqz5CWcRKaoE2vLpZVu" />
+        <Link Id="H07utHq4EbGYRjWZYBeyBg" Ids="PYKUsKoqAtwh0lT7cHQWuP,P7yKOOnfQxeKJRFzRIzlUS" />
+        <Link Id="CgMCiVJgpIKPycROwSBJJq" Ids="Dj6yjCrnCx1RPKk3CsW548,FZyiQLo4BTSRTfuLLxhm4N" />
+        <Link Id="UdMuna3ctT2Zcg8bpwX55F" Ids="MR81EPFTxsLbVFTM9nb8Od,OXSuSFdlXSkjMaugRsDwSc" />
+      </Patch>
+    </Node>
+  </Patch>
+  <NugetDependency Id="Ml9oFNXp7vFZfYgpX3wfic" Location="VL.Mapsui" Version="0.0.0" />
+</Document>

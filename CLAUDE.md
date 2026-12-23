@@ -20,6 +20,35 @@ repository already records: a memory that drifts out of date is worse than no me
 family has been bitten by exactly that (a memory saying "Mapsui is blocked" survived months after
 VL.Mapsui was working, and cost a round of wrong reasoning before anyone checked).
 
+### 2026-11-15 — reprojection unblocked: Tutorial 3.2, and a fourth library
+
+VL.PROJ (`D:\2026_Projects\vl-proj`, `Reproject` and `CRS`, on nuget.org since 2026-11-14) closed
+gap rank 2, the one Help.xml and CURRICULUM had been holding chapter 3's second slot for. **`Tutorial
+3.2 Whose metres are these`** is that lesson: 44 Delft buildings in Dutch grid metres (EPSG:28992) →
+`SetSRID` → `Reproject` (4326) → `Geometry` over `Graticule` and, behind the usual consent toggle,
+`OpenStreetMap`. One knob, the SRID: 31370 sends the buildings elsewhere, 0 makes `Reproject` refuse.
+The decision to open the frozen spine for it and to write it in the narrative-column style was the
+user's, the same day. Chapter 3.1's "honest gap" paragraph now points at it (text only).
+
+What it changed outside `help\`: **VL.PROJ is a family member here** - `Get-PackageRepositories`
+(a fourth sibling, so eight folders and four feeds), `Test-VLPackage`'s `$Family`,
+`Normalize-HelpPatches`' `$LocalPackages`, and the nuspec (VL.PROJ 0.0.1-alpha; VL.NetTopologySuite
+moved to 0.0.7-alpha, the first with `SetSRID`). The footprints are 3DBAG, CC BY 4.0, in
+THIRD-PARTY-NOTICES.
+
+Rungs: 1 green for the new file (the validator's five failures are all `World City Population.vl`,
+the maintainer's uncommitted patch), 2 and 3 green (generated C#: `SetSRID` takes the knob pad,
+`Reproject` feeds both the layer and OUT, every `.Update(` sits in `Update()`), **rung 4 by camera
+only**: the buildings draw in Delft on the graticule, Message reads `EPSG:28992 to EPSG:4326,
+accurate to about 1 m.`; probe copies with the knob at 31370 and at 0 behave as PLAY says (OUT
+moves to 3.39 E and Message warns about the area of use; Success goes off, Accuracy -1, nothing
+drawn, no exception). **Not seen: FETCH on** - no session here switches a tile fetch on; the
+buildings-on-OSM picture is VL.PROJ's own acceptance (`vl-proj\docs\acceptance-delft-2026-11-11.png`).
+The layout is machine-generated and the maintainer has not arranged it.
+
+VL.Mapsui's working 0.0.3-alpha reads a geometry's SRID (0 and 4326 projected, 3857 as it is,
+anything else refused in `Status`). This lesson does not depend on that: it hands the map 4326.
+
 ### 2026-11-08 — the family renamed its conversions, and the course followed
 
 VL.NetTopologySuite **0.0.6-alpha** renamed `Read WKT` / `Write WKT` to `FromWKT` / `ToWKT`, and

@@ -40,6 +40,7 @@
 	</Topic>
 	<Topic title="Chapter 3 - Why does the same place have different numbers?">
 		<VLDocument link="Tutorial 3.1 Same place, different numbers.vl" tags="crs,coordinateSystem,projection,graticule,parallel,latitude,longitude,webMercator,mercator,equirectangular,plateCarree,lambert,equalArea,conformal,distortion,greenland,africa,epsg,3857,4326,wgs84,wkt,readWkt,switch,foreach,skia,offline,nts,netTopologySuite,tutorial,spine" />
+		<VLDocument link="Tutorial 3.2 Whose metres are these.vl" tags="crs,srid,epsg,reproject,transform,proj,setSRID,28992,rdNew,4326,wgs84,nationalGrid,datum,accuracy,areaOfUse,delft,3dbag,buildings,map,mapsui,openstreetmap,tutorial,spine" />
 	</Topic>
 	<Topic title="Chapter 4 - How do you ask 100,000 things quickly?">
 		<VLDocument link="Tutorial 4.1 Do you really want to ask 100,000 points one by one.vl" tags="index,spatialIndex,strtree,rtree,query,candidates,candidate,envelope,boundingBox,broadPhase,narrowPhase,contains,bruteForce,performance,cache,keep,foreach,randomSpread,points,skia,offline,nts,netTopologySuite,tutorial,spine" />
