@@ -1,5 +1,7 @@
 # VL.Overworld
 
+> **No longer maintained, archived in December 2026.** The course was never published on nuget.org. Its patches are for vvvv gamma 7.x and for the library versions of November 2026; they have not been moved to vvvv 8.0. The libraries it teaches are maintained: see Related packages.
+
 A course in spatial thinking for vvvv gamma, geometry first, maps second. It has no nodes of its own; it installs the libraries that do and adds patches that use them together:
 
 * Tutorials in seven chapters, one question each: from a shape becoming data, to your data on the earth, projections, spatial indexes, fields, networks and data too big for memory
